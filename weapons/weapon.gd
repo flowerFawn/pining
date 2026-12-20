@@ -126,7 +126,7 @@ func _reload_finished() -> void:
 ##may be overwritten in some subclasses for more complex decals
 func _decal_visual(point:Vector3, decal:PackedScene, given_rotation:Vector3 = Vector3.ZERO) -> void:
 	var new_decal:Decal = decal.instantiate()
-	get_tree().root.add_child(new_decal)
+	get_tree().current_scene.add_child(new_decal)
 	new_decal.global_position = point
 	new_decal.global_rotation = given_rotation
 
