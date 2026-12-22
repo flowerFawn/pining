@@ -66,6 +66,7 @@ func setup() -> void:
 	SignalCarrier.heal_player.connect(get_healed)
 	sound_made.connect(SignalCarrier.sound_made_received)
 	head.yaw = deg_to_rad(start_yaw)
+	head.update_look_direction()
 
 
 func _physics_process(delta: float) -> void:
