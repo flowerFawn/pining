@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://c0hct2t575t41"]
+
+[ext_resource type="FontFile" uid="uid://cojlw2qvpsnm1" path="res://assets/fonts/atwriter.ttf" id="1_se2bs"]
+[ext_resource type="FontFile" uid="uid://dtmby13am5egm" path="res://assets/fonts/myoldrem.ttf" id="2_fkjaa"]
+
+[resource]
+Button/fonts/font = ExtResource("1_se2bs")
+Label/fonts/font = ExtResource("2_fkjaa")

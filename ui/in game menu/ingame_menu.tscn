@@ -2,14 +2,27 @@
 
 [ext_resource type="Script" uid="uid://drn64oqqrrmdv" path="res://ui/in game menu/ingame_menu.gd" id="1_q86ra"]
 [ext_resource type="PackedScene" uid="uid://bxpcg6bobpvyo" path="res://ui/in game menu/hud/hud.tscn" id="2_3miiv"]
+[ext_resource type="Theme" uid="uid://210m2rh47ule" path="res://assets/themes/hud/hud.tres" id="2_ib3dd"]
 [ext_resource type="PackedScene" uid="uid://c847k2esvkck1" path="res://ui/in game menu/pause menu/pause_menu.tscn" id="3_eljbg"]
 
 [node name="IngameMenuLayer" type="CanvasLayer" unique_id=931660376 node_paths=PackedStringArray("hud", "pause_menu")]
 process_mode = 3
 script = ExtResource("1_q86ra")
-hud = NodePath("Hud")
-pause_menu = NodePath("PauseMenu")
+hud = NodePath("Control/Hud")
+pause_menu = NodePath("Control/PauseMenu")
 
-[node name="Hud" parent="." unique_id=1163480573 instance=ExtResource("2_3miiv")]
+[node name="Control" type="Control" parent="." unique_id=2047815319]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_ib3dd")
 
-[node name="PauseMenu" parent="." unique_id=1851096846 instance=ExtResource("3_eljbg")]
+[node name="Hud" parent="Control" unique_id=1163480573 instance=ExtResource("2_3miiv")]
+layout_mode = 1
+
+[node name="PauseMenu" parent="Control" unique_id=1851096846 instance=ExtResource("3_eljbg")]
+layout_mode = 1

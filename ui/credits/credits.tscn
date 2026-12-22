@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bk5uaxxemy5gr"]
 
+[ext_resource type="Theme" uid="uid://c0hct2t575t41" path="res://assets/themes/main menu/main_menu.tres" id="1_2n5wy"]
 [ext_resource type="Script" uid="uid://dfjujojs04qkl" path="res://ui/main menu/scene_load_button.gd" id="1_ydyd3"]
 
 [node name="Credits" type="Control" unique_id=1942640488]
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_2n5wy")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1617758500]
 layout_mode = 1
@@ -31,12 +33,17 @@ text = "Programming, Design, 3D Models, Ect. | April Parker
 
 Assets used
 
+Fonts My Old Remington, Another Typewriter | Johan Holmdahl
+
 Placeholder sounds | FPS Placeholder Sounds by Jack Menhorn
 
 Licenses
 FPS Placeholder Sounds by Jack Menhorn:
 Attribution 3.0 Unported
-https://creativecommons.org/licenses/by/3.0/"
+https://creativecommons.org/licenses/by/3.0/
+
+Fonts by Johan Holmdahl:
+Public Domain"
 horizontal_alignment = 1
 vertical_alignment = 1
 
