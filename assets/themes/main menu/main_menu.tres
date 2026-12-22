@@ -6,3 +6,7 @@
 [resource]
 Button/fonts/font = ExtResource("1_se2bs")
 Label/fonts/font = ExtResource("2_fkjaa")
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 20
+MarginContainer/constants/margin_right = 20
+MarginContainer/constants/margin_top = 20
