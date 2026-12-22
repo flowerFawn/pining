@@ -88,7 +88,6 @@ size_flags_vertical = 3
 text = "Quit"
 
 [node name="KeybindsMenu" type="PanelContainer" parent="CanvasLayer/Main Menu" unique_id=1015898307]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4
@@ -118,6 +117,10 @@ r - reload
 shift - sprint
 space - jump
 crouch - ctrl
+1 - knife
+2 - pistol
+3 - rifle (unused)
+4 - sniper
 pause - esc"
 label_settings = SubResource("LabelSettings_5p75u")
 
