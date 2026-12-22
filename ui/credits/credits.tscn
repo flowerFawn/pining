@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bk5uaxxemy5gr"]
+
+[ext_resource type="Script" uid="uid://dfjujojs04qkl" path="res://ui/main menu/scene_load_button.gd" id="1_ydyd3"]
+
+[node name="Credits" type="Control" unique_id=1942640488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1617758500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer" unique_id=1163533007]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="Label" type="Label" parent="ScrollContainer/PanelContainer" unique_id=1111819562]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+text = "Programming, Design, 3D Models, Ect. | April Parker
+
+Assets used
+
+Placeholder sounds | FPS Placeholder Sounds by Jack Menhorn
+
+Licenses
+FPS Placeholder Sounds by Jack Menhorn:
+Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneLoadButton" type="Button" parent="." unique_id=175415975]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 45.0
+grow_vertical = 0
+text = "Back"
+script = ExtResource("1_ydyd3")
+scene_to_load_uid = "uid://bem0qmxigw1nq"
+metadata/_custom_type_script = "uid://dfjujojs04qkl"
