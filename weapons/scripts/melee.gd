@@ -15,4 +15,5 @@ func _shoot() -> void:
 		var target:PhysicsBody3D = shapecast.get_collider(0)
 		attempt_hit(target)
 	shapecast.queue_free()
+	play_sound(weapon_info.shot_sound)
 		

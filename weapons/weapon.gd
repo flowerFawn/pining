@@ -29,6 +29,8 @@ enum AutoMode {
 var cooldown_timer:Timer
 ##Timer that is used for reloading
 var reload_timer:Timer
+##Audioplayer that plays audio for the weapon
+var audio_player:AudioStreamPlayer3D
 
 ##If the weapon is currently on cooldown and cannot be used
 var on_cooldown:bool = false
@@ -50,6 +52,9 @@ func _ready() -> void:
 	if weapon_info.uses_ammo:
 		reload_timer = create_timer(weapon_info.reload_time, _reload_finished)
 		add_child(reload_timer)
+	audio_player = AudioStreamPlayer3D.new()
+	add_child(audio_player)
+	
 	sound_made.connect(SignalCarrier.sound_made_received)
 	setup()
 	
@@ -80,6 +85,8 @@ func attempt_shoot() -> bool:
 		_shot_end()
 		return true
 	else:
+		if current_ammo <= 0:
+			play_sound(weapon_info.out_of_ammo_sound)
 		return false
 
 ##Subroutine that actually shoots. Can be overwritten in some weapon subclasses.
@@ -92,9 +99,15 @@ func _shoot() -> void:
 func _shot_visuals() -> void:
 	pass
 	
-	
+##Makes a sound in the game, for enemies to hear
 func make_sound(loudness:int):
 	sound_made.emit(global_position, loudness)
+	
+	
+##Makes a sound for the player to hear
+func play_sound(sound:AudioStream) -> void:
+	audio_player.stream = sound
+	audio_player.play()
 	
 
 ##If the weapon can start to be reloaded, starts the reload timer.
@@ -117,10 +130,12 @@ func _start_reload(ammo_used:int = -1) -> void:
 	current_ammo = 0
 	reload_started.emit()
 	reload_timer.start()
+	play_sound(weapon_info.reload_start_sound)
 
 func _reload_finished() -> void:
 	current_ammo = ammo_to_load #will usually be the mag size
 	reload_finished.emit()
+	play_sound(weapon_info.reload_end_sound)
 
 ##Creates a decal from the given packed scene at the given point in global space
 ##may be overwritten in some subclasses for more complex decals

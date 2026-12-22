@@ -45,7 +45,7 @@ enum WeaponType {
 ##repositioning (if the player comes this close, they will walk away)
 @export var minimum_comfortable_shooting_distance:float
 
-@export_group("Visuals")
+@export_group("Audio & Visuals")
 ##Mesh to be used for the weapon. Created in blender, and single mesh isolated
 ##via save-to-file in import
 @export var mesh:Mesh
@@ -53,7 +53,14 @@ enum WeaponType {
 @export var visual_effect_time:float
 ##What decal the weapon will create if needed (as a packed scene)
 @export var weapon_decal:PackedScene
-
+##Sound that plays when shooting
+@export var shot_sound:AudioStream = preload("uid://bv3nubxjh8s1f")
+##Sound that plays when starting a reload
+@export var reload_start_sound:AudioStream = preload("uid://dpi5t42rvko2k")
+##Sound that plays when finishing a reload
+@export var reload_end_sound:AudioStream = preload("uid://cs8il5km6xd41")
+##Sound that plays when attempting to fire while out of ammo
+@export var out_of_ammo_sound:AudioStream = preload("uid://de0xlbbj2scjj")
 
 ##Technical parts of the weapon
 @export_group("Technical")

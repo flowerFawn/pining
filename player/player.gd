@@ -42,6 +42,8 @@ enum PlayerState{
 @export var crouching_collision:CollisionShape3D
 ##Timer for stamina cooldown
 @export var stamina_cooldown_timer:Timer
+##Audio player for footsteps
+@export var audio_stream:AudioStreamPlayer3D
 
 
 ##State of the player
@@ -155,6 +157,7 @@ func stamina_cooldown_finished() -> void:
 	
 func _on_footstep_timer_timeout() -> void:
 	if state == PlayerState.SPRINTING:
+		audio_stream.play()
 		sound_made.emit(global_position, 2)
 	
 				

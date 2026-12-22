@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cweru5viqfdjo"
+path="res://.godot/imported/death_jack_01.wav-770e99160d3f27ef2b24bf1f79351b0b.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/death_jack_01.wav"
+dest_files=["res://.godot/imported/death_jack_01.wav-770e99160d3f27ef2b24bf1f79351b0b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bqoootled2xmq"
+path="res://.godot/imported/gun_machine_01.wav-facccc5c4e3b0b7a708b4a47f60b224e.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/gun_machine_01.wav"
+dest_files=["res://.godot/imported/gun_machine_01.wav-facccc5c4e3b0b7a708b4a47f60b224e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

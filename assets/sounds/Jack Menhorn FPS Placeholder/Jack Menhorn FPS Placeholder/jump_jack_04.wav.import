@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://drekvlfbx7wwg"
+path="res://.godot/imported/jump_jack_04.wav-44e1a085a0d322915df823fed3d2f247.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/jump_jack_04.wav"
+dest_files=["res://.godot/imported/jump_jack_04.wav-44e1a085a0d322915df823fed3d2f247.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

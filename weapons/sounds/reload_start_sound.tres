@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dpi5t42rvko2k"]
+
+[ext_resource type="AudioStream" uid="uid://dgke3visejbwv" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/gun_load_01.wav" id="1_1eis2"]
+
+[resource]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_1eis2")

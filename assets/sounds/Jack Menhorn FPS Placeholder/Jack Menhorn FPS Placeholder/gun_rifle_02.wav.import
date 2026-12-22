@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1m7ix0cflfpi"
+path="res://.godot/imported/gun_rifle_02.wav-a11c0ecc23d1fbcc9268b10f98e5583d.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/gun_rifle_02.wav"
+dest_files=["res://.godot/imported/gun_rifle_02.wav-a11c0ecc23d1fbcc9268b10f98e5583d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

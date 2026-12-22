@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://x3lektvp28jy" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="PackedScene" uid="uid://0hpsvqsuisno" path="res://player/player_head.tscn" id="2_rkbax"]
 [ext_resource type="PackedScene" uid="uid://dfyn3bcgi6x8q" path="res://ui/in game menu/ingame_menu.tscn" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://d35vn3piy4i1c" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/footstep_jack_01.wav" id="4_boad6"]
+[ext_resource type="AudioStream" uid="uid://c18p2gphqt1fa" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/footstep_jack_02.wav" id="5_rgyib"]
+[ext_resource type="AudioStream" uid="uid://hy2p0vsvb2fq" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/footstep_jack_03.wav" id="6_hg6s5"]
+[ext_resource type="AudioStream" uid="uid://cvhu7epc0774l" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/footstep_jack_04.wav" id="7_8t03j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y8mhm"]
 height = 1.8
@@ -12,7 +16,16 @@ height = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vmthy"]
 
-[node name="Player" type="CharacterBody3D" unique_id=202432036 node_paths=PackedStringArray("head", "standing_collision", "crouching_collision", "stamina_cooldown_timer") groups=["damagable"]]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g1dw6"]
+random_pitch = 1.0594631
+random_volume_offset_db = 0.5
+streams_count = 4
+stream_0/stream = ExtResource("4_boad6")
+stream_1/stream = ExtResource("5_rgyib")
+stream_2/stream = ExtResource("6_hg6s5")
+stream_3/stream = ExtResource("7_8t03j")
+
+[node name="Player" type="CharacterBody3D" unique_id=202432036 node_paths=PackedStringArray("head", "standing_collision", "crouching_collision", "stamina_cooldown_timer", "audio_stream") groups=["damagable"]]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_oul6g")
@@ -20,6 +33,7 @@ head = NodePath("PlayerHead")
 standing_collision = NodePath("PlayerStandingCollision")
 crouching_collision = NodePath("PlayerCrouchingCollision")
 stamina_cooldown_timer = NodePath("StaminaCooldownTimer")
+audio_stream = NodePath("FootstepAudioPlayer")
 
 [node name="PlayerHead" parent="." unique_id=943587034 instance=ExtResource("2_rkbax")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -41,12 +55,15 @@ player = NodePath("..")
 weapon_handler = NodePath("../PlayerHead/PlayerWeaponHandler")
 
 [node name="FootstepTimer" type="Timer" parent="." unique_id=1575279297]
-wait_time = 0.5
+wait_time = 0.2
 autostart = true
 
 [node name="StaminaCooldownTimer" type="Timer" parent="." unique_id=1463862322]
 wait_time = 2.0
 one_shot = true
+
+[node name="FootstepAudioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1957794025]
+stream = SubResource("AudioStreamRandomizer_g1dw6")
 
 [connection signal="timeout" from="FootstepTimer" to="." method="_on_footstep_timer_timeout"]
 [connection signal="timeout" from="StaminaCooldownTimer" to="." method="stamina_cooldown_finished"]

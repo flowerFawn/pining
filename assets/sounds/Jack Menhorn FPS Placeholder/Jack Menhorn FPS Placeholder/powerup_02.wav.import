@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ch5gkvk4e0k8m"
+path="res://.godot/imported/powerup_02.wav-9170d9bf467f2cf6f3b8efd69ba01629.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/powerup_02.wav"
+dest_files=["res://.godot/imported/powerup_02.wav-9170d9bf467f2cf6f3b8efd69ba01629.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

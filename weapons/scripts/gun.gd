@@ -29,6 +29,7 @@ func _shoot() -> void:
 			_decal_visual(ray.get_collision_point(), weapon_info.weapon_decal, global_rotation + Vector3(PI / 2, 0, 0))
 	ray.queue_free()
 	make_sound(weapon_info.weapon_loudness)
+	play_sound(weapon_info.shot_sound)
 
 func _shot_visuals() -> void:
 	var trail_instance:MeshInstance3D = MeshInstance3D.new()

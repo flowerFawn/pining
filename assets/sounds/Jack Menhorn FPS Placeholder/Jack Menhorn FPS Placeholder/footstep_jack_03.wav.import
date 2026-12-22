@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://hy2p0vsvb2fq"
+path="res://.godot/imported/footstep_jack_03.wav-7dbaf35d2fde0a02c5c3472f92b4420d.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/footstep_jack_03.wav"
+dest_files=["res://.godot/imported/footstep_jack_03.wav-7dbaf35d2fde0a02c5c3472f92b4420d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

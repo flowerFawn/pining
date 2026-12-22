@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cinx42vokqiix"
+path="res://.godot/imported/punch_jack_01.wav-60c8cec8c22ce0a71d2bd21e92e2b574.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/punch_jack_01.wav"
+dest_files=["res://.godot/imported/punch_jack_01.wav-60c8cec8c22ce0a71d2bd21e92e2b574.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

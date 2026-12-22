@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gwdm8k0igyjq"
+path="res://.godot/imported/boing_jack_01.wav-11770cefe6c08a8c2a01b9299b21a17b.sample"
+
+[deps]
+
+source_file="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/boing_jack_01.wav"
+dest_files=["res://.godot/imported/boing_jack_01.wav-11770cefe6c08a8c2a01b9299b21a17b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

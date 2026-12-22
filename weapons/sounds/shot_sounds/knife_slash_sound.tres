@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cgxqp21y41eic"]
+
+[ext_resource type="AudioStream" uid="uid://bu4hmxlppmra4" path="res://assets/sounds/Jack Menhorn FPS Placeholder/Jack Menhorn FPS Placeholder/punch_jack_02.wav" id="1_t12fs"]
+
+[resource]
+random_pitch = 1.3348398
+random_volume_offset_db = 5.0
+streams_count = 1
+stream_0/stream = ExtResource("1_t12fs")

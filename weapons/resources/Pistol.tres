@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="1_i2rap"]
 [ext_resource type="ArrayMesh" uid="uid://16toh3k22n28" path="res://weapons/models/better_pistol.tres" id="1_r18ln"]
+[ext_resource type="AudioStream" uid="uid://de0xlbbj2scjj" path="res://weapons/sounds/out_of_ammo_sound.tres" id="2_gk5eg"]
 [ext_resource type="PackedScene" uid="uid://b8art13p6snog" path="res://weapons/decal.tscn" id="3_r18ln"]
+[ext_resource type="AudioStream" uid="uid://cs8il5km6xd41" path="res://weapons/sounds/reload_end_sound.tres" id="3_u6jyi"]
+[ext_resource type="AudioStream" uid="uid://dpi5t42rvko2k" path="res://weapons/sounds/reload_start_sound.tres" id="4_sbue8"]
+[ext_resource type="AudioStream" uid="uid://bv3nubxjh8s1f" path="res://weapons/sounds/shot_sounds/pistol_shot_sound.tres" id="6_qvr2l"]
 
 [resource]
 script = ExtResource("1_i2rap")

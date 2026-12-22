@@ -2,7 +2,11 @@
 
 [ext_resource type="ArrayMesh" uid="uid://d0nkd0xrm2p7h" path="res://weapons/models/better sniper.tres" id="1_77jr2"]
 [ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="2_1unox"]
+[ext_resource type="AudioStream" uid="uid://de0xlbbj2scjj" path="res://weapons/sounds/out_of_ammo_sound.tres" id="2_hjorv"]
+[ext_resource type="AudioStream" uid="uid://cs8il5km6xd41" path="res://weapons/sounds/reload_end_sound.tres" id="3_e033p"]
 [ext_resource type="PackedScene" uid="uid://b8art13p6snog" path="res://weapons/decal.tscn" id="3_kkrms"]
+[ext_resource type="AudioStream" uid="uid://dpi5t42rvko2k" path="res://weapons/sounds/reload_start_sound.tres" id="4_t7ke5"]
+[ext_resource type="AudioStream" uid="uid://cnk3oo86j70xg" path="res://weapons/sounds/shot_sounds/sniper_rifle_shot_sound.tres" id="6_vessj"]
 
 [resource]
 script = ExtResource("2_1unox")
@@ -17,5 +21,6 @@ minimum_comfortable_shooting_distance = 30.0
 mesh = ExtResource("1_77jr2")
 visual_effect_time = 2.5
 weapon_decal = ExtResource("3_kkrms")
+shot_sound = ExtResource("6_vessj")
 weapon_type = 1
 metadata/_custom_type_script = "uid://spf2elj4s0kt"

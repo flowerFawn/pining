@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="1_0sw3u"]
 [ext_resource type="ArrayMesh" uid="uid://c2j5kj052wr6y" path="res://weapons/models/auto rifle.tres" id="1_fnl7f"]
 [ext_resource type="PackedScene" uid="uid://b8art13p6snog" path="res://weapons/decal.tscn" id="2_8paoe"]
+[ext_resource type="AudioStream" uid="uid://de0xlbbj2scjj" path="res://weapons/sounds/out_of_ammo_sound.tres" id="2_i5r5w"]
+[ext_resource type="AudioStream" uid="uid://cs8il5km6xd41" path="res://weapons/sounds/reload_end_sound.tres" id="3_6n71q"]
+[ext_resource type="AudioStream" uid="uid://dpi5t42rvko2k" path="res://weapons/sounds/reload_start_sound.tres" id="4_jv3ig"]
+[ext_resource type="AudioStream" uid="uid://wrw8t5o3v46g" path="res://weapons/sounds/shot_sounds/rifle_shot_sound.tres" id="6_jckfi"]
 
 [resource]
 script = ExtResource("1_0sw3u")
@@ -19,5 +23,6 @@ minimum_comfortable_shooting_distance = 2.0
 mesh = ExtResource("1_fnl7f")
 visual_effect_time = 0.1
 weapon_decal = ExtResource("2_8paoe")
+shot_sound = ExtResource("6_jckfi")
 weapon_type = 1
 metadata/_custom_type_script = "uid://spf2elj4s0kt"

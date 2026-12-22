@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://jkbyjgxvt3w8"]
 
 [ext_resource type="ArrayMesh" uid="uid://ddhl0fdssjmii" path="res://weapons/models/knife.tres" id="1_3hgss"]
+[ext_resource type="AudioStream" uid="uid://de0xlbbj2scjj" path="res://weapons/sounds/out_of_ammo_sound.tres" id="2_1em5p"]
 [ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="2_wbp5n"]
+[ext_resource type="AudioStream" uid="uid://cs8il5km6xd41" path="res://weapons/sounds/reload_end_sound.tres" id="3_dqbpp"]
+[ext_resource type="AudioStream" uid="uid://dpi5t42rvko2k" path="res://weapons/sounds/reload_start_sound.tres" id="4_ehfm8"]
+[ext_resource type="AudioStream" uid="uid://cgxqp21y41eic" path="res://weapons/sounds/shot_sounds/knife_slash_sound.tres" id="6_n75c3"]
 
 [resource]
 script = ExtResource("2_wbp5n")
@@ -12,4 +16,5 @@ range = 1.5
 uses_ammo = false
 mag_size = 1
 mesh = ExtResource("1_3hgss")
+shot_sound = ExtResource("6_n75c3")
 metadata/_custom_type_script = "uid://spf2elj4s0kt"
