@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Unnamed Narrative FPS"
+config/name="Pining"
 run/main_scene="uid://bem0qmxigw1nq"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
@@ -21,6 +21,7 @@ SignalCarrier="*uid://dntvchrvko1no"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [dotnet]
