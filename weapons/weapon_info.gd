@@ -33,6 +33,11 @@ enum WeaponType {
 ##Affects effective hearing distance
 @export var weapon_loudness:int = 4
 
+@export_group("Alt Fire")
+
+##Scene used for alt fire
+@export var alt_fire:PackedScene
+
 ##How an enemy will behave when using this weapon
 @export_group("AI Behaviour")
 ##Distance an enemy will get within of the player before stopping while

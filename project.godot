@@ -192,7 +192,7 @@ Shoot={
 "script": null
 )]
 }
-"Weapon Alt"={
+"Alt Fire"={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,

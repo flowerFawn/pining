@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cxuonl10jeltk"]
+
+[ext_resource type="Script" uid="uid://0kmdfeje3arg" path="res://weapons/alt fire/scope_alt_fire.gd" id="1_edtlm"]
+
+[node name="Node3D" type="Node3D" unique_id=1557790043 node_paths=PackedStringArray("camera")]
+script = ExtResource("1_edtlm")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=721517350]
+fov = 25.0

@@ -61,6 +61,9 @@ func _physics_process(delta: float) -> void:
 		#if reload is successful takes away the ammo put into the weapon from total ammo supply
 		if attempt_reload(mini(current_weapon.weapon_info.mag_size, weapon_ammo_supplies[current_weapon_index])):
 			weapon_ammo_supplies[current_weapon_index] -= mini(current_weapon.weapon_info.mag_size, weapon_ammo_supplies[current_weapon_index])
+	
+	if Input.is_action_just_pressed("Alt Fire"):
+		current_weapon.attempt_alt_fire()
 
 ##Finds the first weapon with the same name in the players weapons
 ##and returns the index.

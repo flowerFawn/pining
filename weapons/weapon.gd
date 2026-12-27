@@ -31,6 +31,8 @@ var cooldown_timer:Timer
 var reload_timer:Timer
 ##Audioplayer that plays audio for the weapon
 var audio_player:AudioStreamPlayer3D
+##Alt fire created as an instance with its full scene
+var alt_fire:AltFire
 
 ##If the weapon is currently on cooldown and cannot be used
 var on_cooldown:bool = false
@@ -52,6 +54,9 @@ func _ready() -> void:
 	if weapon_info.uses_ammo:
 		reload_timer = create_timer(weapon_info.reload_time, _reload_finished)
 		add_child(reload_timer)
+	if weapon_info.alt_fire != null:
+		alt_fire = weapon_info.alt_fire.instantiate()
+		add_child(alt_fire)
 	audio_player = AudioStreamPlayer3D.new()
 	add_child(audio_player)
 	
@@ -88,6 +93,11 @@ func attempt_shoot() -> bool:
 		if current_ammo <= 0:
 			play_sound(weapon_info.out_of_ammo_sound)
 		return false
+		
+		
+func attempt_alt_fire() -> void:
+	if alt_fire != null:
+		alt_fire.trigger_alt_fire()
 
 ##Subroutine that actually shoots. Can be overwritten in some weapon subclasses.
 ##Should not ever be called from outside of attempt_shoot()
