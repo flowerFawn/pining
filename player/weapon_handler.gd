@@ -37,15 +37,25 @@ var current_weapon_max_ammo:int:
 var current_weapon_ammo_supply:int:
 	get():
 		return weapon_ammo_supplies[current_weapon_index]
+		
+		
+func set_from_weapon_collection() -> void:
+	weapon_unlocks.assign(PlayerPersistance.weapon_collection.weapon_unlocks)
+	weapon_ammo_supplies.assign(PlayerPersistance.weapon_collection.weapon_ammo_supplies)
+	current_weapon_index = PlayerPersistance.weapon_collection.current_weapon
 
+func set_to_weapon_collection() -> void:
+	PlayerPersistance.weapon_collection.weapon_unlocks.assign(weapon_unlocks)
+	PlayerPersistance.weapon_collection.weapon_ammo_supplies.assign(weapon_ammo_supplies)
+	PlayerPersistance.weapon_collection.current_weapon = current_weapon_index
+	
+	
 func _ready() -> void:
 	weapons.assign(get_children(false))
-	weapon_ammo_supplies.resize(weapons.size())
-	weapon_unlocks.resize(weapons.size())
-	weapon_unlocks[0] = true
-	current_weapon_index = 0
+	set_from_weapon_collection()
 	SignalCarrier.add_player_ammo.connect(add_ammo)
 	SignalCarrier.unlock_player_weapon.connect(trigger_weapon_unlock)
+	current_weapon = weapons[current_weapon_index]
 
 func _physics_process(delta: float) -> void:
 	#if click is held down

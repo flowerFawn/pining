@@ -63,6 +63,7 @@ func _ready() -> void:
 	
 	
 func setup() -> void:
+	current_hp = PlayerPersistance.health
 	SignalCarrier.heal_player.connect(get_healed)
 	sound_made.connect(SignalCarrier.sound_made_received)
 	head.yaw = deg_to_rad(start_yaw)
@@ -157,9 +158,17 @@ func stamina_cooldown_finished() -> void:
 	on_stamina_cooldown = false
 	
 func _on_footstep_timer_timeout() -> void:
-	if state == PlayerState.SPRINTING:
-		audio_stream.play()
-		sound_made.emit(global_position, 2)
+	if velocity.is_zero_approx():
+		return
+	match state:
+		PlayerState.WALKING:
+			audio_stream.volume_db = -30
+			audio_stream.play()
+			sound_made.emit(global_position, 1)
+		PlayerState.SPRINTING:
+			audio_stream.volume_db = 0
+			audio_stream.play()
+			sound_made.emit(global_position, 2)
 	
 				
 ##Sets the player's state to a new state
@@ -194,7 +203,7 @@ func get_healed(heal:float) -> void:
 ##Placeholder death. sends player back to main menu
 func die():
 	collision_layer = 0
-	var TIME_TILL_MENU:float = 5
+	var TIME_TILL_RESET:float = 5
 	print("owieeee")
 	var corpse_body:RigidBody3D = load("uid://bivhl4dlaemag").instantiate()
 	remove_child(head)
@@ -204,5 +213,6 @@ func die():
 	corpse_body.global_position = global_position
 	corpse_body.apply_impulse(Vector3(randf(), randf(), randf()) * 100)
 	corpse_body.apply_impulse(velocity * 50)
-	await get_tree().create_timer(TIME_TILL_MENU).timeout
-	get_tree().change_scene_to_file("uid://bem0qmxigw1nq")
+	await get_tree().create_timer(TIME_TILL_RESET).timeout
+	var current_scene_file:String = get_tree().current_scene.scene_file_path
+	get_tree().change_scene_to_file(current_scene_file)

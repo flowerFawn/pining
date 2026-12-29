@@ -5,5 +5,5 @@
 [resource]
 random_pitch = 1.3348398
 random_volume_offset_db = 5.0
-streams_count = 1
+streams_count = 2
 stream_0/stream = ExtResource("1_lb52s")

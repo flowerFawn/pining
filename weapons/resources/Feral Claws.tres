@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://cup0b0qt3fu60"]
+
+[ext_resource type="ArrayMesh" uid="uid://bxgu4hcuamnqd" path="res://weapons/models/claw.tres" id="1_gqcje"]
+[ext_resource type="AudioStream" uid="uid://de0xlbbj2scjj" path="res://weapons/sounds/out_of_ammo_sound.tres" id="1_md75c"]
+[ext_resource type="AudioStream" uid="uid://cs8il5km6xd41" path="res://weapons/sounds/reload_end_sound.tres" id="2_gqcje"]
+[ext_resource type="AudioStream" uid="uid://dpi5t42rvko2k" path="res://weapons/sounds/reload_start_sound.tres" id="3_fbgyi"]
+[ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="4_c47i0"]
+[ext_resource type="AudioStream" uid="uid://7xl6h8tf0ir3" path="res://weapons/sounds/shot_sounds/claw_slash_sound.tres" id="6_fbgyi"]
+
+[resource]
+script = ExtResource("4_c47i0")
+name = "Claws"
+damage = 15
+cooldown = 0.2
+range = 1.5
+uses_ammo = false
+mag_size = 1
+desired_shooting_distance = 1.0
+maximum_comfortable_shooting_distance = 2.0
+mesh = ExtResource("1_gqcje")
+shot_sound = ExtResource("6_fbgyi")
+metadata/_custom_type_script = "uid://spf2elj4s0kt"

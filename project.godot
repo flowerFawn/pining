@@ -18,10 +18,10 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalCarrier="*uid://dntvchrvko1no"
+PlayerPersistance="*uid://cq1lnf45b41sd"
 
 [display]
 
-window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [dotnet]

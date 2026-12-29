@@ -2,15 +2,21 @@ extends Area3D
 class_name LevelChangeTrigger
 
 
-@export var level_to_load_uid:StringName
+@export_file var level_to_load_uid:String
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	
 	
-func _on_body_entered(body :Node):
+func _on_body_entered(body:Node) -> void:
 	if body is Player:
+		save_player_persistance(body)
 		load_next_level()
+		
+		
+func save_player_persistance(player:Player) -> void:
+	PlayerPersistance.health = player.current_hp
+	player.head.weapon_handler.set_to_weapon_collection()
 	
 	
 func load_next_level() -> void:

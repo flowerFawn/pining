@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bvxlg2qc2q2h4"]
+
+[ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="1_633jq"]
+[ext_resource type="Resource" uid="uid://cup0b0qt3fu60" path="res://weapons/resources/Feral Claws.tres" id="2_xpqmo"]
+
+[resource]
+script = ExtResource("1_633jq")
+max_hp = 25
+speed = 3.0
+sprint_multiplier = 3.0
+time_to_notice = 0.25
+weapon_type = ExtResource("2_xpqmo")
+enemy_behaviour = 1
+sight_distance = 5.0
+hearing_distance = 1.0
+metadata/_custom_type_script = "uid://d2rqnjgk20ffv"

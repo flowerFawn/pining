@@ -10,8 +10,9 @@
 [ext_resource type="Resource" uid="uid://jkbyjgxvt3w8" path="res://weapons/resources/Knife.tres" id="8_bsssf"]
 [ext_resource type="ArrayMesh" uid="uid://cytrnjk1jke5s" path="res://weapons/models/pistol.tres" id="9_bsssf"]
 
-[node name="PlayerHead" type="Node3D" unique_id=943587034]
+[node name="PlayerHead" type="Node3D" unique_id=943587034 node_paths=PackedStringArray("weapon_handler")]
 script = ExtResource("1_quj11")
+weapon_handler = NodePath("PlayerWeaponHandler")
 
 [node name="PlayerWeaponHandler" type="Node3D" parent="." unique_id=78326967 node_paths=PackedStringArray("weapon_mesh")]
 script = ExtResource("2_gfdtn")
