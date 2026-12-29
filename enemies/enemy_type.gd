@@ -35,3 +35,5 @@ class_name EnemyType
 @export var sight_distance:float = 30
 ##How far away the enemy can hear sounds
 @export var hearing_distance:float = 30
+##If the enemy drops their weapon
+@export var drops_weapon:bool = true

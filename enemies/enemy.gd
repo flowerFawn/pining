@@ -187,7 +187,13 @@ func _physics_process(delta: float) -> void:
 		return
 	check_for_mode_change_triggers()
 	check_for_state_change()
-	head.look_towards(last_known_player_position)
+	match state:
+		EnemyMode.SIMPLE_SEARCHING:
+			head.look_towards(search_point)
+			if global_position.distance_squared_to(search_point) <= 1:
+				head.look_towards(search_point + head.global_basis.y + head.global_basis.z)
+		_:
+			head.look_towards(last_known_player_position)
 	if is_shooting:
 		consider_shooting()
 	match state:
@@ -536,8 +542,9 @@ func get_hit(damage:float) -> void:
 func die() -> void:
 	if goal_strategy_point != null:
 		goal_strategy_point.leave()
-	var weapon_drop:Node3D = ItemWeaponDrop.create_weapon_drop(enemy_type.weapon_type)
-	level.items.add_child(weapon_drop)
-	weapon_drop.global_position = global_position
+	if enemy_type.drops_weapon:
+		var weapon_drop:Node3D = ItemWeaponDrop.create_weapon_drop(enemy_type.weapon_type)
+		level.items.add_child(weapon_drop)
+		weapon_drop.global_position = global_position
 	weapon.cleanup()
 	queue_free()

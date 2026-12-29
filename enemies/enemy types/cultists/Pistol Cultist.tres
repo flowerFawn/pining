@@ -6,9 +6,15 @@
 [resource]
 script = ExtResource("1_310lg")
 max_hp = 25
+speed = null
+sprint_multiplier = null
 shot_cooldown = 0.5
 time_to_notice = 0.3
 player_location_update_rate = 0.15
 weapon_type = ExtResource("2_n16fg")
+strategy_use = null
 enemy_behaviour = 1
+retreat_hp = null
+sight_distance = null
+hearing_distance = null
 metadata/_custom_type_script = "uid://d2rqnjgk20ffv"
