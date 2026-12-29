@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bnbs1elca1i8s"]
 
+[ext_resource type="PackedScene" uid="uid://dubvoxugohf6h" path="res://enemies/models/cultist.glb" id="1_5dem5"]
 [ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="1_xf650"]
 [ext_resource type="Resource" uid="uid://bb5vrvmrk7h3v" path="res://weapons/resources/Enemy Sniper.tres" id="2_rmh2g"]
 
@@ -13,4 +14,5 @@ weapon_type = ExtResource("2_rmh2g")
 strategy_use = 4
 sight_distance = 80.0
 hearing_distance = 0.0
+enemy_mesh = ExtResource("1_5dem5")
 metadata/_custom_type_script = "uid://d2rqnjgk20ffv"

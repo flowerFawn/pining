@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bjmmvbarcw42u"]
 
+[ext_resource type="PackedScene" uid="uid://dubvoxugohf6h" path="res://enemies/models/cultist.glb" id="1_0e7cq"]
 [ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="1_62rss"]
 [ext_resource type="Resource" uid="uid://4jr44hepu3pe" path="res://weapons/resources/Pistol.tres" id="2_0e7cq"]
 
@@ -17,4 +18,5 @@ enemy_behaviour = 1
 retreat_hp = 20.0
 sight_distance = 4.0
 hearing_distance = null
+enemy_mesh = ExtResource("1_0e7cq")
 metadata/_custom_type_script = "uid://d2rqnjgk20ffv"

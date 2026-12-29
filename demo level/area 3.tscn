@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://c4x04qipffi5r"]
+
+[ext_resource type="Script" uid="uid://d1nxfhsy68l3r" path="res://world/level.gd" id="1_fwnei"]
+[ext_resource type="PackedScene" uid="uid://byque4w54oowj" path="res://player/player.tscn" id="2_q86bj"]
+[ext_resource type="Environment" uid="uid://dbpgl32ii0rae" path="res://demo level/environment.tres" id="3_e0l35"]
+[ext_resource type="PackedScene" uid="uid://debk5hg4faih2" path="res://items/weapon_drop/weapon_drop.tscn" id="3_rojtq"]
+[ext_resource type="PackedScene" uid="uid://b3sfnlljtsxjc" path="res://demo level/area 3.glb" id="4_d43pa"]
+[ext_resource type="Resource" uid="uid://dfvb1oqrqcqxy" path="res://weapons/resources/Player Sniper.tres" id="4_urflh"]
+[ext_resource type="Script" uid="uid://b84hy1ydusn1w" path="res://misc/scripts/candle_light.gd" id="6_urflh"]
+[ext_resource type="PackedScene" uid="uid://db3y50260c1kv" path="res://demo level/objects/tent.glb" id="7_i8orj"]
+[ext_resource type="PackedScene" uid="uid://byfpp152e5jot" path="res://demo level/objects/campfire.glb" id="8_5att1"]
+[ext_resource type="Script" uid="uid://d1wyouh1x1q7u" path="res://enemies/enemy_group.gd" id="8_8lh1l"]
+[ext_resource type="Script" uid="uid://cfbv5j06c4l4j" path="res://world/strategy_point_group.gd" id="9_ph3m0"]
+[ext_resource type="PackedScene" uid="uid://c4dln0b1oxrcv" path="res://items/ammo box/ammo_box.tscn" id="9_vwupl"]
+[ext_resource type="PackedScene" uid="uid://cxkbqcnn3cje0" path="res://enemies/enemy.tscn" id="10_5eusi"]
+[ext_resource type="Resource" uid="uid://d1tdsnj3d4f7w" path="res://enemies/enemy types/cultists/Pistol Cultist.tres" id="11_rn8p5"]
+[ext_resource type="PackedScene" uid="uid://c4skvin55c0d4" path="res://demo level/objects/tree.glb" id="15_u28sh"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_k8spw"]
+
+[node name="Level" type="Node3D" unique_id=871862211 node_paths=PackedStringArray("player", "items")]
+script = ExtResource("1_fwnei")
+player = NodePath("Player")
+items = NodePath("Items")
+metadata/_custom_type_script = "uid://d1nxfhsy68l3r"
+
+[node name="Player" parent="." unique_id=202432036 node_paths=PackedStringArray("level") instance=ExtResource("2_q86bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.94608, 21.233189, -42.5325)
+level = NodePath("..")
+
+[node name="Items" type="Node3D" parent="." unique_id=588108269]
+
+[node name="ItemWeaponDrop" parent="Items" unique_id=759495878 instance=ExtResource("3_rojtq")]
+transform = Transform3D(0.888031, -0.42121592, 0.18433133, -0.23852974, -0.07931584, 0.9678908, -0.3930705, -0.90348554, -0.1709072, -51.187366, 22.62057, -60.311646)
+weapon = ExtResource("4_urflh")
+
+[node name="ItemAmmoBox" parent="Items" unique_id=1744670285 instance=ExtResource("9_vwupl")]
+transform = Transform3D(0.7486681, 0, 0.66294503, 0, 1, 0, -0.66294503, 0, 0.7486681, -50.619324, 20.351961, -58.352478)
+weapon_type = ExtResource("4_urflh")
+ammo_count = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1460856359]
+environment = ExtResource("3_e0l35")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=836264151]
+transform = Transform3D(1, 0, 0, 0, -0.9246788, 0.3807483, 0, -0.3807483, -0.9246788, -82.67029, 48.778324, -165.17282)
+light_color = Color(0.80750006, 0.748, 0.85, 1)
+light_energy = 1.2
+
+[node name="CandleLight3D" type="OmniLight3D" parent="." unique_id=97466625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.254684, 20.179993, -59.328125)
+script = ExtResource("6_urflh")
+metadata/_custom_type_script = "uid://b84hy1ydusn1w"
+
+[node name="EnemyGroup" type="Node3D" parent="." unique_id=1894476433]
+script = ExtResource("8_8lh1l")
+metadata/_custom_type_script = "uid://d1wyouh1x1q7u"
+
+[node name="StrategyPointGroup" type="Node3D" parent="EnemyGroup" unique_id=777498433 node_paths=PackedStringArray("level")]
+script = ExtResource("9_ph3m0")
+level = NodePath("../..")
+metadata/_custom_type_script = "uid://cfbv5j06c4l4j"
+
+[node name="Enemy" parent="EnemyGroup" unique_id=680560556 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.221558, 0.9, -34.21109)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy2" parent="EnemyGroup" unique_id=289577412 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.766754, 0.9, -21.538788)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy3" parent="EnemyGroup" unique_id=965721451 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.28604, 0.9, -14.629959)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy4" parent="EnemyGroup" unique_id=190830448 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.224335, 0.9, -8.550232)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy5" parent="EnemyGroup" unique_id=2005704901 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.531525, 0.9, -38.934937)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy6" parent="EnemyGroup" unique_id=1163518982 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.103607, 0.9, -48.503555)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy7" parent="EnemyGroup" unique_id=1262725739 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.366547, 0.9, -40.939865)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy8" parent="EnemyGroup" unique_id=1461797815 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.80545, 0.9, -24.919037)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy9" parent="EnemyGroup" unique_id=712318514 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.82428, 0.9, -18.378357)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy10" parent="EnemyGroup" unique_id=31277986 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.666779, 0.9, -10.260239)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy11" parent="EnemyGroup" unique_id=1475575391 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.38913, 0.9, -16.846664)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy12" parent="EnemyGroup" unique_id=873505963 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.411804, 0.9, -17.44693)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy13" parent="EnemyGroup" unique_id=481098564 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.916046, 3.1600099, 8.008728)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy14" parent="EnemyGroup" unique_id=1810516102 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.404144, 9.237646, 3.3616943)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="Enemy15" parent="EnemyGroup" unique_id=1332778954 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("10_5eusi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.43985, 13.559301, 7.763672)
+enemy_type = ExtResource("11_rn8p5")
+strategy_points = NodePath("../StrategyPointGroup")
+level = NodePath("../..")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1847487503]
+navigation_mesh = SubResource("NavigationMesh_k8spw")
+
+[node name="area 3" parent="NavigationRegion3D" unique_id=1782465706 instance=ExtResource("4_d43pa")]
+
+[node name="tent" parent="NavigationRegion3D" unique_id=1320193706 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.9237388, 0, 0.3830231, 0, 1, 0, -0.3830231, 0, 0.9237388, -48.39157, 21.051485, -58.75537)
+
+[node name="campfire" parent="NavigationRegion3D" unique_id=1719228760 instance=ExtResource("8_5att1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.21106, 20.196476, -59.055542)
+
+[node name="tent2" parent="NavigationRegion3D" unique_id=292119587 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.94826174, 0, -0.3174897, 0, 1, 0, 0.3174897, 0, 0.94826174, -36.210354, 1.0514857, -32.831894)
+
+[node name="tent3" parent="NavigationRegion3D" unique_id=1655040725 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.74909616, 0, 0.6624613, 0, 1, 0, -0.6624613, 0, 0.74909616, -23.00895, 1.0516077, -23.546753)
+
+[node name="tent4" parent="NavigationRegion3D" unique_id=1221246885 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.91408706, 0, -0.40551794, 0, 1, 0, 0.40551794, 0, 0.91408706, -38.255795, 1.0516077, -9.417419)
+
+[node name="tent5" parent="NavigationRegion3D" unique_id=1294034931 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.884061, 0, 0.46737158, 0, 1, 0, -0.46737158, 0, 0.884061, -15.450165, 1.0516077, -36.607147)
+
+[node name="tent7" parent="NavigationRegion3D" unique_id=230905910 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.9510101, 0, 0.3091597, 0, 1, 0, -0.3091597, 0, 0.9510101, -45.176514, 1.0516077, -22.964722)
+
+[node name="tree" parent="NavigationRegion3D" unique_id=1980317771 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.478004, 0.8389906, -14.43058)
+
+[node name="tree2" parent="NavigationRegion3D" unique_id=84830458 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.32389, 0.8389906, -14.048843)
+
+[node name="tree3" parent="NavigationRegion3D" unique_id=1848611002 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.799309, 0.8391127, -20.475174)
+
+[node name="tree4" parent="NavigationRegion3D" unique_id=1305626010 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.90719, 0.8389906, -43.30194)
+
+[node name="tree5" parent="NavigationRegion3D" unique_id=1997982018 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.065308, 0.8389906, -46.040222)
+
+[node name="tree6" parent="NavigationRegion3D" unique_id=1646536349 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6744385, 0.8391127, -52.192352)
+
+[node name="tree7" parent="NavigationRegion3D" unique_id=2141048893 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.918686, 0.83886856, -23.617691)
+
+[node name="tree8" parent="NavigationRegion3D" unique_id=677502925 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.542938, 0.8389906, -6.003296)
+
+[node name="tent6" parent="NavigationRegion3D" unique_id=631004034 instance=ExtResource("7_i8orj")]
+transform = Transform3D(0.93701875, 0, -0.349279, 0, 1, 0, 0.349279, 0, 0.93701875, -14.866249, 1.0516077, -18.628616)
+
+[node name="tree9" parent="NavigationRegion3D" unique_id=1813253938 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.816673, 0.8389906, -33.098923)
+
+[node name="tree10" parent="NavigationRegion3D" unique_id=2116816793 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.41089, 0.8389906, -1.9984131)
+
+[node name="tree11" parent="NavigationRegion3D" unique_id=672294878 instance=ExtResource("15_u28sh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2035065, 0.83923477, -9.254395)

@@ -84,10 +84,12 @@ enum ModeChangeContext {
 ##Timer used for updating the player's position
 @export var player_position_update_timer:Timer
 
+
 ##Reference to the weapon this enemy is using. Generated based on weapon type
 ##when the enemy is created
 var weapon:Weapon
-
+##Mesh displaying the enemy
+var enemy_mesh:Node3D
 
 ##State the enemy is currently in. What the enemy is currently doing
 var state:EnemyState
@@ -163,6 +165,10 @@ func setup() -> void:
 	maximum_comfortable_distance_squared = weapon.weapon_info.maximum_comfortable_shooting_distance ** 2
 	minimum_comfortable_distance_squared = weapon.weapon_info.minimum_comfortable_shooting_distance ** 2
 	weapon_range_distance_squared = weapon.weapon_info.range ** 2
+	enemy_mesh = enemy_type.enemy_mesh.instantiate()
+	add_child(enemy_mesh)
+	enemy_mesh.scale = Vector3(0.1, 0.1, 0.1)
+	enemy_mesh.position.y = 0.85
 	head.add_child(weapon)
 	weapon.reload_started.connect(mode_change_trigger_reload_started)
 	weapon.reload_finished.connect(mode_change_trigger_reload_finished)
@@ -194,6 +200,7 @@ func _physics_process(delta: float) -> void:
 				head.look_towards(search_point + head.global_basis.y + head.global_basis.z)
 		_:
 			head.look_towards(last_known_player_position)
+	enemy_mesh.rotation.y = head.rotation.y - PI / 2
 	if is_shooting:
 		consider_shooting()
 	match state:

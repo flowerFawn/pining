@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bvxlg2qc2q2h4"]
 
 [ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="1_633jq"]
+[ext_resource type="PackedScene" uid="uid://bxbsn6b1w0rgq" path="res://enemies/models/feral.glb" id="1_xpqmo"]
 [ext_resource type="Resource" uid="uid://cup0b0qt3fu60" path="res://weapons/resources/Feral Claws.tres" id="2_xpqmo"]
 
 [resource]
@@ -18,4 +19,5 @@ retreat_hp = null
 sight_distance = 5.0
 hearing_distance = 1.0
 drops_weapon = false
+enemy_mesh = ExtResource("1_xpqmo")
 metadata/_custom_type_script = "uid://d2rqnjgk20ffv"

@@ -37,3 +37,7 @@ class_name EnemyType
 @export var hearing_distance:float = 30
 ##If the enemy drops their weapon
 @export var drops_weapon:bool = true
+
+@export_group("Audiovisual")
+##Mesh used for the enemy. Uses a scene, should come from a glb file
+@export var enemy_mesh:PackedScene = load("uid://1tlu18i232mv")
