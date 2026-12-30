@@ -167,8 +167,8 @@ func setup() -> void:
 	weapon_range_distance_squared = weapon.weapon_info.range ** 2
 	enemy_mesh = enemy_type.enemy_mesh.instantiate()
 	add_child(enemy_mesh)
-	enemy_mesh.scale = Vector3(0.1, 0.1, 0.1)
-	enemy_mesh.position.y = 0.85
+	enemy_mesh.scale = Vector3(0.09, 0.09, 0.09)
+	enemy_mesh.position.y = 0.8
 	head.add_child(weapon)
 	weapon.reload_started.connect(mode_change_trigger_reload_started)
 	weapon.reload_finished.connect(mode_change_trigger_reload_finished)

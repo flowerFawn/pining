@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://davvocrssxite"]
+
+[ext_resource type="PackedScene" uid="uid://dubvoxugohf6h" path="res://enemies/models/cultist.glb" id="1_ony4j"]
+[ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="2_qnr8g"]
+[ext_resource type="Resource" uid="uid://4jr44hepu3pe" path="res://weapons/resources/Pistol.tres" id="3_p15fv"]
+
+[resource]
+script = ExtResource("2_qnr8g")
+max_hp = 25
+speed = null
+sprint_multiplier = null
+shot_cooldown = 0.5
+time_to_notice = 0.3
+player_location_update_rate = 0.15
+weapon_type = ExtResource("3_p15fv")
+strategy_use = 1
+retreat_hp = null
+sight_distance = null
+hearing_distance = null
+enemy_mesh = ExtResource("1_ony4j")
+metadata/_custom_type_script = "uid://d2rqnjgk20ffv"
