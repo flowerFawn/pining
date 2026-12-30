@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://beyh52lg63for" path="res://demo level/objects/shack.glb" id="10_ax1ru"]
 [ext_resource type="Resource" uid="uid://bvxlg2qc2q2h4" path="res://enemies/enemy types/ferals/Jumpscare Feral.tres" id="13_kkauq"]
 [ext_resource type="PackedScene" uid="uid://byfpp152e5jot" path="res://demo level/objects/campfire.glb" id="16_803xv"]
-[ext_resource type="Script" uid="uid://0hmu3tgdhhm5" path="res://misc/scripts/level_change_trigger.gd" id="17_803xv"]
+[ext_resource type="Script" uid="uid://0hmu3tgdhhm5" path="res://world/level_change_trigger.gd" id="17_803xv"]
 [ext_resource type="PackedScene" uid="uid://db3y50260c1kv" path="res://demo level/objects/tent.glb" id="17_d2pwq"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_wn4o7"]

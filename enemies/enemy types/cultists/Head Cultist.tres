@@ -8,7 +8,7 @@
 script = ExtResource("1_2w7vw")
 max_hp = 150
 speed = 2.0
-shot_cooldown = 0.2
+shot_cooldown = 0.3
 weapon_type = ExtResource("3_2tq0w")
 strategy_use = 3
 enemy_behaviour = 1

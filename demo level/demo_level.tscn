@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dwhiyfso7fj0m" path="res://demo level/objects/pot.glb" id="20_663gq"]
 [ext_resource type="PackedScene" uid="uid://ysqstu87itim" path="res://items/medkit/medkit.tscn" id="21_663gq"]
 [ext_resource type="PackedScene" uid="uid://doxwa5bomait3" path="res://demo level/objects/military crate.glb" id="23_vfrn1"]
-[ext_resource type="Script" uid="uid://0hmu3tgdhhm5" path="res://misc/scripts/level_change_trigger.gd" id="25_l56q5"]
+[ext_resource type="Script" uid="uid://0hmu3tgdhhm5" path="res://world/level_change_trigger.gd" id="25_l56q5"]
 [ext_resource type="PackedScene" uid="uid://c6uu0qel4igbq" path="res://demo level/objects/pylon.glb" id="26_l56q5"]
 [ext_resource type="PackedScene" uid="uid://dhqfqk0a0kdql" path="res://demo level/objects/bonfire.glb" id="27_vcpxs"]
 

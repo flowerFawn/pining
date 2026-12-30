@@ -17,6 +17,7 @@ func _on_body_entered(body:Node) -> void:
 func save_player_persistance(player:Player) -> void:
 	PlayerPersistance.health = player.current_hp
 	player.head.weapon_handler.set_to_weapon_collection()
+	PlayerPersistance.checkpoint = 0
 	
 	
 func load_next_level() -> void:
