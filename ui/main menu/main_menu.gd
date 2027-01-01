@@ -15,3 +15,6 @@ func quit() -> void:
 	
 func toggle_keybinds_menu() -> void:
 	keybinds_menu.visible = not keybinds_menu.visible
+
+func reset_persistence() -> void:
+	PlayerPersistance.reset()

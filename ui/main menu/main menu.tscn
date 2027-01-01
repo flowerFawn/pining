@@ -132,6 +132,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 10
 text = "Close"
 
+[connection signal="pressed" from="CanvasLayer/Main Menu/VBoxContainer/DemoButton" to="CanvasLayer/Main Menu" method="reset_persistence"]
+[connection signal="pressed" from="CanvasLayer/Main Menu/VBoxContainer/ShootingRangeButton" to="CanvasLayer/Main Menu" method="reset_persistence"]
 [connection signal="pressed" from="CanvasLayer/Main Menu/VBoxContainer/KeybindsButton" to="CanvasLayer/Main Menu" method="toggle_keybinds_menu"]
 [connection signal="pressed" from="CanvasLayer/Main Menu/VBoxContainer/QuitButton" to="CanvasLayer/Main Menu" method="quit"]
 [connection signal="pressed" from="CanvasLayer/Main Menu/KeybindsMenu/MarginContainer/VBoxContainer/Button" to="CanvasLayer/Main Menu" method="toggle_keybinds_menu"]
